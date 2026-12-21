@@ -32,6 +32,38 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 <section><h2 data-ar="أفكار إبداعية" data-en="Creative inspiration">أفكار إبداعية</h2><div class="samples"><div class="sample" data-ar="🎧 موسيقى سينمائية" data-en="🎧 Cinematic music">🎧 موسيقى سينمائية</div><div class="sample" data-ar="🌌 عوالم خيالية" data-en="🌌 Fantasy worlds">🌌 عوالم خيالية</div><div class="sample" data-ar="🎤 أغنية حماسية" data-en="🎤 An energetic song">🎤 أغنية حماسية</div></div></section>
 </main><footer>AI Creator © 2026 — <span data-ar="اصنع فكرتك" data-en="Create your idea">اصنع فكرتك</span></footer>
 <script>
-let english=false;const btn=document.getElementById('langBtn');btn.onclick=()=>{english=!english;document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';document.querySelectorAll('[data-ar]').forEach(el=>{el.innerHTML=english?el.dataset.en:el.dataset.ar});btn.textContent=english?'العربية':'English';document.getElementById('notice').textContent=english?'Demo interface only. Real song and video generation requires AI service integration, an API key, and a secure backend.':'هذه نسخة تجريبية للواجهة. التوليد الفعلي للأغاني والفيديوهات يحتاج ربط خدمات ذكاء اصطناعي ومفتاح API وخادماً آمناً.'};
-function demo(type){const en=english;const msg=type==='song'?(en?'Song generation is not connected yet. This is a front-end prototype.':'إنشاء الأغاني غير مربوط بعد. هذه واجهة أولية للموقع.'):(en?'Video generation is not connected yet. This is a front-end prototype.':'إنشاء الفيديوهات غير مربوط بعد. هذه واجهة أولية للموقع.');alert(msg)}
-</script></body></html>
+
+let english = false;
+
+const btn = document.getElementById('langBtn');
+
+btn.onclick = () => {
+  english = !english;
+
+  document.documentElement.lang = english ? 'en' : 'ar';
+  document.documentElement.dir = english ? 'ltr' : 'rtl';
+
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    el.innerHTML = english ? el.dataset.en : el.dataset.ar;
+  });
+
+  btn.textContent = english ? 'العربية' : 'English';
+
+  document.getElementById('notice').textContent =
+    english
+      ? 'Demo interface only. Real song and video generation requires AI service integration, an API key, and a secure backend.'
+      : 'هذه نسخة تجريبية للواجهة. التوليد الفعلي للأغاني والفيديوهات يحتاج ربط خدمات ذكاء اصطناعي ومفتاح API وخادماً آمناً.';
+};
+
+function demo(type) {
+  const msg = type === 'song'
+    ? (english
+        ? 'Song generation is not connected yet. This is a front-end prototype.'
+        : 'إنشاء الأغاني غير مربوط بعد. هذه واجهة أولية للموقع.')
+    : (english
+        ? 'Video generation is not connected yet. This is a front-end prototype.'
+        : 'إنشاء الفيديوهات غير مربوط بعد. هذه واجهة أولية للموقع.');
+
+  alert(msg);
+}
+
